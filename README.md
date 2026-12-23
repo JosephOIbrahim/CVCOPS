@@ -48,7 +48,7 @@ cd CVCOPS
 uv run python tools/install.py
 ```
 
-It builds the node under your own Houdini license, then prints the path of the one package file it wrote.
+It builds the node under your own Houdini license, then prints the folder where it wrote one package file, `cvcops.json`.
 
 <br>
 
@@ -72,7 +72,7 @@ Open a Copernicus network. In the **Tab** menu, look for `cvcops::flow::1.0`.
 
 Add `--check` to see what it would do without changing anything. It is safe to run again.
 
-**To remove the node,** delete the package file whose path it printed.
+**To remove the node,** delete `cvcops.json` from the folder it printed.
 
 **One-file install:** download [`install.py`](https://github.com/JosephOIbrahim/CVCOPS/releases/download/v0.1.0/install.py) and run `uv run install.py`. It clones the v0.1.0 tag first.
 
@@ -117,9 +117,9 @@ flowchart TD
 
 <br>
 
-**Half scale is the quick win.** Set **Analysis Scale** to 0.5 and it runs about 3.3 times faster, for about 0.08 px more error.
+**Half scale is the quick win.** Set **Analysis Scale** to 0.5 and it ran about 3.3 times faster on synthetic 1080p test frames, for about 0.08 px more error.
 
-**Scene-linear plates need Gamma and Gain.** Start with Gamma at 2.2, or highlights will clip.
+**Scene-linear plates need Gamma and Gain.** Lower Gain until highlights reach 1 or less, then start with Gamma at 2.2. Anything above 1 will clip.
 
 **[See every control](docs/CONTROLS.md)**
 
@@ -165,7 +165,7 @@ Each number has an entry in [FACTS](docs/FACTS.md).
 | What you see | Try this first |
 |:---|:---|
 | **No node in the Tab menu** | Restart Houdini, then check the package path the installer printed |
-| **Houdini not found** | Run the installer again with `--hython` and the path to your `hython` |
+| **Houdini not found** | Run the installer again with `--hython` and the path to your `hython`. If `local.toml` already exists, change its `hython` line instead |
 | **A warning about clipping** | Adjust **Gain** and **Gamma** in the Analysis folder |
 | **Stale or missing frames** | Click **Check Cache**, then **Bake** |
 | **The last frame has no flow** | It needs one more source frame after it |
